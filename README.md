@@ -43,18 +43,21 @@ Current example: `apps/wewa.json`
 
 The generator reads the latest GitHub release, matches the configured asset names, and fills in version numbers, URLs, and SHA-256 values automatically.
 
-## Packaged app
+## Packaged apps
 
-`wewa` is distributed from `https://github.com/ownself/wewa`.
+### `wewa`
 
-Currently packaged release:
+Distributed from `https://github.com/ownself/wewa` (tag `v0.4.2`):
 
-- Tag: `v0.4.2`
-- Homebrew assets:
-  - `wewa-macos-arm64.tar.gz`
-  - `wewa-macos-x64.tar.gz`
-- Scoop asset:
-  - `wewa-windows-x64.zip`
+- Homebrew assets: `wewa-macos-arm64.tar.gz`, `wewa-macos-x64.tar.gz`
+- Scoop asset: `wewa-windows-x64.zip`
+
+### `rax`
+
+Distributed from `https://github.com/ownself/rax` (tag `v0.2.0`):
+
+- Homebrew assets: `rax-macos-arm64.tar.gz`, `rax-macos-x64.tar.gz`, `rax-linux-arm64.tar.gz`, `rax-linux-x64.tar.gz`
+- Scoop asset: `rax-windows-x64.zip`
 
 ## Generate manifests
 
