@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "description": "Minimal E2EE remote coding agent tunnel (remote brain, local hands)",
+  "homepage": "https://github.com/ownself/rax",
+  "license": "Apache-2.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/ownself/rax/releases/download/v0.2.0/rax-windows-x64.zip",
+      "hash": "80c6c63a4552a262b9a2f2282f81df108ea067ef33f6bac646fec050b4e181e0"
+    }
+  },
+  "bin": "rax.exe",
+  "checkver": "github",
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/ownself/rax/releases/download/v$version/rax-windows-x64.zip"
+      }
+    }
+  }
+}
