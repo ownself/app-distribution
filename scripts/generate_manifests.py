@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 import urllib.error
@@ -86,13 +87,15 @@ def load_json(path: Path) -> dict[str, Any]:
 
 def fetch_latest_release(owner: str, repo: str) -> dict[str, Any]:
     url = f"https://api.github.com/repos/{owner}/{repo}/releases/latest"
-    request = urllib.request.Request(
-        url,
-        headers={
-            "Accept": "application/vnd.github+json",
-            "User-Agent": USER_AGENT,
-        },
-    )
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "User-Agent": USER_AGENT,
+    }
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+
+    request = urllib.request.Request(url, headers=headers)
 
     try:
         with urllib.request.urlopen(request) as response:
@@ -107,6 +110,23 @@ def render_formula(app: dict[str, Any], target: dict[str, Any], release: dict[st
 
     arm_asset = release_asset(release, target["macos"]["arm64"])
     x64_asset = release_asset(release, target["macos"]["x64"])
+
+    linux_block = ""
+    if "linux" in target:
+        linux_arm = release_asset(release, target["linux"]["arm64"])
+        linux_x64 = release_asset(release, target["linux"]["x64"])
+        linux_block = (
+            f"\n"
+            f"  on_linux do\n"
+            f"    if Hardware::CPU.arm?\n"
+            f'      url "{linux_arm["browser_download_url"]}"\n'
+            f'      sha256 "{asset_sha256(linux_arm)}"\n'
+            f"    else\n"
+            f'      url "{linux_x64["browser_download_url"]}"\n'
+            f'      sha256 "{asset_sha256(linux_x64)}"\n'
+            f"    end\n"
+            f"  end\n"
+        )
 
     docs = target.get("docs", [])
     doc_lines = "\n".join(
@@ -131,6 +151,7 @@ def render_formula(app: dict[str, Any], target: dict[str, Any], release: dict[st
         f'      sha256 "{asset_sha256(x64_asset)}"\n'
         f"    end\n"
         f"  end\n"
+        f"{linux_block}"
         f"\n"
         f"  def install\n"
         f'    bin.install "{target["binary"]}"'

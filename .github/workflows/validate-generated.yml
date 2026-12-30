@@ -30,4 +30,6 @@ jobs:
           python-version: "3.x"
 
       - name: Validate generated manifests
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/generate_manifests.py --check
